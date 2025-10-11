@@ -39,14 +39,19 @@ export default function ContactPage() {
             <h2 className="text-xl text-gold mb-2 font-playfair">📍 Adresă</h2>
             <p className="text-gray-300">
               DJ722, Sălcioara 137410, Dâmbovița <br />
-              <span className="text-yellow-400 text-sm">(aprox. 45 min de București)</span>
+              <span className="text-yellow-400 text-sm">
+                (aprox. 45 min de București)
+              </span>
             </p>
           </div>
 
           <div className="bg-white/5 border border-yellow-500/30 rounded-2xl p-6 text-center backdrop-blur-md hover:shadow-[0_0_25px_rgba(255,215,0,0.2)] transition">
             <h2 className="text-xl text-gold mb-2 font-playfair">☎️ Telefon</h2>
             <p className="text-gray-300">
-              <a href="tel:+40753221222" className="hover:text-yellow-400 transition">
+              <a
+                href="tel:+40753221222"
+                className="hover:text-yellow-400 transition"
+              >
                 +40 753 221 222
               </a>
               <br />
@@ -57,7 +62,10 @@ export default function ContactPage() {
           <div className="bg-white/5 border border-yellow-500/30 rounded-2xl p-6 text-center backdrop-blur-md hover:shadow-[0_0_25px_rgba(255,215,0,0.2)] transition">
             <h2 className="text-xl text-gold mb-2 font-playfair">📩 Email</h2>
             <p className="text-gray-300">
-              <a href="mailto:rezervari@gradinaascunsa.ro" className="hover:text-yellow-400 transition">
+              <a
+                href="mailto:rezervari@gradinaascunsa.ro"
+                className="hover:text-yellow-400 transition"
+              >
                 rezervari@gradinaascunsa.ro
               </a>
             </p>
@@ -88,7 +96,7 @@ export default function ContactPage() {
         </motion.div>
 
         {/* Buton Deschide în Maps */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <a
             href="https://www.google.com/maps?q=DJ722,+Sălcioara+137410,+Dâmbovița"
             target="_blank"
@@ -98,53 +106,6 @@ export default function ContactPage() {
             📍 Deschide în Google Maps
           </a>
         </div>
-
-        {/* Formular de contact */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="max-w-2xl mx-auto bg-white/5 border border-yellow-500/30 rounded-2xl p-8 backdrop-blur-md shadow-[0_0_20px_rgba(255,215,0,0.1)]"
-        >
-          <h2 className="text-2xl font-playfair text-gold text-center mb-6">
-            Trimite-ne un mesaj
-          </h2>
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              alert("Mulțumim pentru mesaj! Revenim cât mai curând 💛");
-            }}
-            className="space-y-5"
-          >
-            <input
-              type="text"
-              required
-              placeholder="Nume complet"
-              className="w-full bg-white/10 border border-white/20 text-white p-3 rounded-md focus:border-yellow-400 outline-none transition"
-            />
-            <input
-              type="email"
-              required
-              placeholder="Email"
-              className="w-full bg-white/10 border border-white/20 text-white p-3 rounded-md focus:border-yellow-400 outline-none transition"
-            />
-            <textarea
-              required
-              placeholder="Mesajul tău..."
-              rows={4}
-              className="w-full bg-white/10 border border-white/20 text-white p-3 rounded-md focus:border-yellow-400 outline-none transition"
-            ></textarea>
-            <div className="text-center">
-              <button
-                type="submit"
-                className="bg-yellow-400 hover:bg-yellow-300 text-black px-10 py-3 rounded-full font-semibold shadow-lg transition transform hover:scale-105"
-              >
-                Trimite Mesajul
-              </button>
-            </div>
-          </form>
-        </motion.div>
       </div>
     </main>
   );
