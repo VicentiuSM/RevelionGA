@@ -13,7 +13,7 @@ export async function POST(req: Request) {
 
     // 🔗 URL-ul tău Google Apps Script (cu /exec)
     const googleScriptURL =
-      "https://script.google.com/macros/s/AKfycbw_-vez4QVhOUbr6mSzDjiOj8TQHf7uo_gI4LRJMtBmiR8yKEpfAlx6x8XpibxDqpi3/exec";
+      "https://script.google.com/macros/s/AKfycbxTKuEruwRa4Bh49oJVTUUG49OwONWO0rDsZvn2ZmyUSsOnyuwUYYpwPwRCuZ6sHO_-/exec";
 
     // 📨 trimitem datele spre Google Script
     const res = await fetch(googleScriptURL, {
