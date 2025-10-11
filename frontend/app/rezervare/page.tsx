@@ -22,7 +22,7 @@ export default function Rezervare() {
     const newErrors: { [key: string]: string } = {};
     if (!nume.trim()) newErrors.nume = "Introdu numele";
     if (!prenume.trim()) newErrors.prenume = "Introdu prenumele";
-    if (!email.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/))
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
       newErrors.email = "Email invalid";
     if (!telefon.match(/^0[0-9]{9}$/))
       newErrors.telefon = "Număr invalid (ex: 07xxxxxxxx)";
@@ -33,7 +33,7 @@ export default function Rezervare() {
     return Object.keys(newErrors).length === 0;
   };
 
-  // 🚀 Trimite rezervarea către /api/rezervari (proxy spre Google Sheet)
+  // 🚀 Trimite rezervarea către /api/rezervari (proxy spre Google Script)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -55,13 +55,15 @@ export default function Rezervare() {
       });
 
       const data = await response.json();
+      console.log("📩 Răspuns API:", data);
+
       if (data.ok) {
         setSent(true);
       } else {
         alert("Eroare la trimiterea rezervării. Încearcă din nou.");
       }
     } catch (err) {
-      console.error(err);
+      console.error("❌ Eroare:", err);
       alert("Eroare la conectare. Verifică conexiunea sau încearcă din nou.");
     } finally {
       setLoading(false);
