@@ -51,3 +51,27 @@ export default function FailPage() {
           transition={{ delay: 1 }}
           className="mt-8 flex flex-col items-center gap-4"
         >
+          <Link
+            href="/rezervare"
+            className="inline-block px-8 py-3 rounded-full border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,215,0,0.3)]"
+          >
+            Încearcă din nou
+          </Link>
+
+          <Link
+            href="/contact"
+            className="text-sm text-gray-400 hover:text-yellow-400 transition"
+          >
+            Ai nevoie de ajutor?
+          </Link>
+        </motion.div>
+      </motion.div>
+
+      {/* Particule decorative */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        <div className="absolute top-1/3 left-1/4 w-2 h-2 bg-red-500 rounded-full opacity-70 animate-ping"></div>
+        <div className="absolute bottom-1/4 right-1/3 w-2 h-2 bg-yellow-400 rounded-full opacity-60 animate-ping delay-700"></div>
+      </div>
+    </main>
+  );
+}
