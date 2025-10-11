@@ -117,7 +117,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="text-4xl md:text-5xl font-playfair text-yellow-400 mb-6 text-center"
+          className="text-4xl md:text-5xl font-playfair text-yellow-400 mb-8 text-center"
         >
           Muzică Live · Energie Autentică
         </motion.h2>
@@ -128,50 +128,29 @@ export default function Home() {
           transition={{ delay: 0.3 }}
           className="text-gray-300 max-w-3xl mx-auto text-center text-lg leading-relaxed mb-12"
         >
-          🎻 Alături de{" "}
-          <span className="text-yellow-400 font-semibold">
-            Taraful Mușatinii
-          </span>
-          , ritmuri tradiționale și moderne se unesc într-un spectacol vibrant.
-          Invitată specială:{" "}
-          <span className="text-yellow-400 font-semibold">Emilia Ghinescu</span>{" "}
-          — vocea eleganței românești.
+          O seară de poveste cu{" "}
+          <span className="text-yellow-400 font-semibold">Formația Mușatinii</span> și
+          invitatul special{" "}
+          <span className="text-yellow-400 font-semibold">Emilia Ghinescu</span>. <br />
+          Muzică live, DJ, meniu rafinat și atmosferă de neuitat la{" "}
+          <span className="text-yellow-400 font-semibold">Grădina Ascunsă</span>.
         </motion.p>
 
-        <div className="flex flex-col md:flex-row justify-center items-center gap-10 max-w-5xl mx-auto">
-          {/* Taraful Mușatinii */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="bg-white/10 backdrop-blur-md border border-yellow-500/20 rounded-2xl p-6 shadow-[0_0_25px_rgba(255,215,0,0.2)] max-w-xs"
-          >
-            <img
-              src="/taraf-musatinii.jpg"
-              alt="Taraful Mușatinii"
-              className="rounded-xl mb-4 w-full h-56 object-cover shadow-lg"
-            />
-            <h3 className="text-xl font-semibold text-yellow-400 mb-1">
-              Taraful Mușatinii
-            </h3>
-            <p className="text-gray-400 text-sm">Tradiție · Energie · Suflet</p>
-          </motion.div>
-
-          {/* Emilia Ghinescu */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="bg-white/10 backdrop-blur-md border border-yellow-500/20 rounded-2xl p-6 shadow-[0_0_25px_rgba(255,215,0,0.2)] max-w-xs"
-          >
-            <img
-              src="/emilia-ghinescu.jpg"
-              alt="Emilia Ghinescu"
-              className="rounded-xl mb-4 w-full h-56 object-cover shadow-lg"
-            />
-            <h3 className="text-xl font-semibold text-yellow-400 mb-1">
-              Emilia Ghinescu
-            </h3>
-            <p className="text-gray-400 text-sm">
-              Invitat Special · Voce de Aur
-            </p>
-          </motion.div>
+        <div className="flex flex-col items-center justify-center">
+          <motion.img
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+            src="/reclama.jpeg" // 🟡 afișul tău
+            alt="Revelion 2026 - Grădina Ascunsă"
+            className="rounded-2xl shadow-[0_0_40px_rgba(255,215,0,0.3)] w-full max-w-3xl"
+          />
+          <p className="text-gray-400 mt-6 text-center text-sm md:text-base leading-relaxed max-w-2xl">
+            <span className="text-yellow-400 font-semibold">31 Decembrie 2025</span> ·
+            Ora 20:00 · Locație selectă: Sălcioara, Dâmbovița <br />
+            <span className="text-yellow-400 font-semibold">550 lei/pers.</span> ·{" "}
+            <span className="text-yellow-400 font-semibold">300 lei/copil</span> (până la 14 ani)
+          </p>
         </div>
 
         {/* Divider luminos */}
@@ -196,9 +175,7 @@ export default function Home() {
           className="text-gray-300 max-w-3xl mx-auto text-center leading-relaxed mb-12"
         >
           La trecerea dintre ani,{" "}
-          <span className="text-yellow-400 font-semibold">
-            Grădina Ascunsă
-          </span>{" "}
+          <span className="text-yellow-400 font-semibold">Grădina Ascunsă</span>{" "}
           se transformă într-un tărâm magic al eleganței și rafinamentului.
           Atmosfera boemă, muzica live și gastronomia de excepție creează
           cadrul perfect pentru a primi noul an sub cerul înstelat. ✨
