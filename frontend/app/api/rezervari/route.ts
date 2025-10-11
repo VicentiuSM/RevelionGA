@@ -6,7 +6,7 @@ export async function POST(req: Request) {
 
     // 🔗 link-ul tău Google Script /exec
     const googleScriptURL =
-      "https://script.google.com/macros/s/AKfycbz3Xae6_mGfFyE3NEQUSbj685PrPM4Gyek01J1gr8XSbBTB9qIYfhMyHM-zfrziRJA_/exec"; // înlocuiește cu al tău complet
+      "https://script.google.com/macros/s/AKfycby7hGcjlBSmB9MO7pZHpTbLErp6dtJ07DTuH0JmyO1TJ1sPeCggmzAG9IcAwArhi-Mq/exec"; // înlocuiește cu al tău complet
 
     const response = await fetch(googleScriptURL, {
       method: "POST",
