@@ -1,9 +1,41 @@
 "use client";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Home() {
+  // 🧠 Track vizite (doar o dată la 6h)
+  useEffect(() => {
+    try {
+      const key = "ga_visit_v1";
+      const ttl = 6 * 60 * 60 * 1000; // 6 ore
+      const prev = localStorage.getItem(key);
+      if (prev && Date.now() - JSON.parse(prev).t < ttl) return;
+
+      const payload = {
+        path: window.location.pathname + window.location.search,
+        referrer: document.referrer || null,
+        ua: navigator.userAgent,
+        utm: new URLSearchParams(window.location.search).toString() || null,
+        sessionId:
+          sessionStorage.getItem("sess_id") ||
+          Math.random().toString(36).substring(2, 10),
+      };
+      sessionStorage.setItem("sess_id", payload.sessionId);
+
+      fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+
+      localStorage.setItem(key, JSON.stringify({ t: Date.now() }));
+    } catch (err) {
+      console.warn("Track err", err);
+    }
+  }, []);
+
   return (
     <main className="relative min-h-screen flex flex-col items-center justify-center bg-black text-center overflow-hidden">
       {/* Fundal + artificii */}
@@ -97,10 +129,13 @@ export default function Home() {
           className="text-gray-300 max-w-3xl mx-auto text-center text-lg leading-relaxed mb-12"
         >
           🎻 Alături de{" "}
-          <span className="text-yellow-400 font-semibold">Taraful Mușatinii</span>,
-          ritmuri tradiționale și moderne se unesc într-un spectacol vibrant.
+          <span className="text-yellow-400 font-semibold">
+            Taraful Mușatinii
+          </span>
+          , ritmuri tradiționale și moderne se unesc într-un spectacol vibrant.
           Invitată specială:{" "}
-          <span className="text-yellow-400 font-semibold">Emilia Ghinescu</span> — vocea eleganței românești.
+          <span className="text-yellow-400 font-semibold">Emilia Ghinescu</span>{" "}
+          — vocea eleganței românești.
         </motion.p>
 
         <div className="flex flex-col md:flex-row justify-center items-center gap-10 max-w-5xl mx-auto">
@@ -133,7 +168,9 @@ export default function Home() {
             <h3 className="text-xl font-semibold text-yellow-400 mb-1">
               Emilia Ghinescu
             </h3>
-            <p className="text-gray-400 text-sm">Invitat Special · Voce de Aur</p>
+            <p className="text-gray-400 text-sm">
+              Invitat Special · Voce de Aur
+            </p>
           </motion.div>
         </div>
 
@@ -159,7 +196,9 @@ export default function Home() {
           className="text-gray-300 max-w-3xl mx-auto text-center leading-relaxed mb-12"
         >
           La trecerea dintre ani,{" "}
-          <span className="text-yellow-400 font-semibold">Grădina Ascunsă</span>{" "}
+          <span className="text-yellow-400 font-semibold">
+            Grădina Ascunsă
+          </span>{" "}
           se transformă într-un tărâm magic al eleganței și rafinamentului.
           Atmosfera boemă, muzica live și gastronomia de excepție creează
           cadrul perfect pentru a primi noul an sub cerul înstelat. ✨
