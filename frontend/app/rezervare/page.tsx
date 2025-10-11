@@ -11,18 +11,18 @@ export default function Rezervare() {
   const [copii, setCopii] = useState(0);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const pretAdult = 550;
   const pretCopil = 300;
   const total = adulti * pretAdult + copii * pretCopil;
 
-  // ✅ Validare form elegantă
+  // ✅ Validare formular
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
-
     if (!nume.trim()) newErrors.nume = "Introdu numele";
     if (!prenume.trim()) newErrors.prenume = "Introdu prenumele";
-    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
+    if (!email.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/))
       newErrors.email = "Email invalid";
     if (!telefon.match(/^0[0-9]{9}$/))
       newErrors.telefon = "Număr invalid (ex: 07xxxxxxxx)";
@@ -33,22 +33,72 @@ export default function Rezervare() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // 🚀 Trimite rezervarea către /api/rezervari (proxy spre Google Sheet)
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     setLoading(true);
-    setTimeout(() => {
+    try {
+      const response = await fetch("/api/rezervari", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nume,
+          prenume,
+          email,
+          telefon,
+          adulti,
+          copii,
+          total,
+        }),
+      });
+
+      const data = await response.json();
+      if (data.ok) {
+        setSent(true);
+      } else {
+        alert("Eroare la trimiterea rezervării. Încearcă din nou.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Eroare la conectare. Verifică conexiunea sau încearcă din nou.");
+    } finally {
       setLoading(false);
-      alert(
-        `Rezervare confirmată pentru ${adulti} adult${adulti > 1 ? "i" : ""} și ${copii} copil${copii !== 1 ? "i" : ""}\nTotal: ${total.toLocaleString(
-          "ro-RO"
-        )} lei`
-      );
-      // TODO: trimite spre backend / Netopia redirect
-    }, 1500);
+    }
   };
 
+  // ✅ Pagina de confirmare
+  if (sent) {
+    return (
+      <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white text-center px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="bg-white/10 backdrop-blur-md p-10 rounded-2xl border border-yellow-500/30 shadow-[0_0_20px_rgba(255,215,0,0.2)] max-w-md"
+        >
+          <h1 className="text-4xl font-playfair text-gold mb-4">
+            Rezervarea a fost trimisă 🎉
+          </h1>
+          <p className="text-gray-300 leading-relaxed">
+            Îți mulțumim, <span className="text-gold">{prenume}</span>!
+            <br /> Echipa{" "}
+            <span className="text-gold font-semibold">Grădina Ascunsă</span> te
+            va contacta telefonic pentru confirmare.
+          </p>
+          <a
+            href="/"
+            className="inline-block mt-8 px-8 py-3 rounded-full border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black font-semibold transition-all hover:scale-105"
+          >
+            Înapoi la pagina principală
+          </a>
+        </motion.div>
+      </main>
+    );
+  }
+
+  // ✅ Formular principal
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white px-6 py-16">
       <motion.div
@@ -62,41 +112,11 @@ export default function Rezervare() {
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* NUME */}
-          <FormInput
-            label="Nume"
-            value={nume}
-            onChange={setNume}
-            error={errors.nume}
-          />
+          <FormInput label="Nume" value={nume} onChange={setNume} error={errors.nume} />
+          <FormInput label="Prenume" value={prenume} onChange={setPrenume} error={errors.prenume} />
+          <FormInput label="Email" type="email" value={email} onChange={setEmail} error={errors.email} />
+          <FormInput label="Număr de telefon" type="tel" value={telefon} onChange={setTelefon} error={errors.telefon} />
 
-          {/* PRENUME */}
-          <FormInput
-            label="Prenume"
-            value={prenume}
-            onChange={setPrenume}
-            error={errors.prenume}
-          />
-
-          {/* EMAIL */}
-          <FormInput
-            label="Email"
-            type="email"
-            value={email}
-            onChange={setEmail}
-            error={errors.email}
-          />
-
-          {/* TELEFON */}
-          <FormInput
-            label="Număr de telefon"
-            type="tel"
-            value={telefon}
-            onChange={setTelefon}
-            error={errors.telefon}
-          />
-
-          {/* ADULTI */}
           <FormInput
             label="Număr de adulți"
             type="number"
@@ -107,7 +127,6 @@ export default function Rezervare() {
             rightLabel="550 lei/persoană"
           />
 
-          {/* COPII */}
           <FormInput
             label="Număr de copii (≤14 ani)"
             type="number"
@@ -118,7 +137,6 @@ export default function Rezervare() {
             rightLabel="300 lei/copil"
           />
 
-          {/* TOTAL */}
           <div className="text-center mt-6">
             <motion.p
               key={total}
@@ -127,11 +145,10 @@ export default function Rezervare() {
               transition={{ duration: 0.3 }}
               className="text-2xl font-semibold text-gold mt-4"
             >
-              Total: {total.toLocaleString("ro-RO")} lei
+              Total estimat: {total.toLocaleString("ro-RO")} lei
             </motion.p>
           </div>
 
-          {/* PLATĂ */}
           <div className="pt-8 text-center">
             <button
               type="submit"
@@ -142,12 +159,8 @@ export default function Rezervare() {
                   : "bg-yellow-400 hover:bg-yellow-300"
               } text-black px-10 py-3 rounded-full font-semibold shadow-lg transition transform hover:scale-105`}
             >
-              {loading ? "Se procesează..." : "Plătește acum"}
+              {loading ? "Se trimite..." : "Trimite rezervarea"}
             </button>
-            <p className="text-xs text-gray-400 mt-3">
-              🔒 Plata este securizată prin{" "}
-              <span className="text-yellow-400 font-medium">Netopia</span>
-            </p>
           </div>
         </form>
       </motion.div>
@@ -177,9 +190,7 @@ function FormInput({
     <div>
       <div className="flex items-center justify-between mb-1">
         <label className="block text-sm text-gray-400">{label}</label>
-        {rightLabel && (
-          <span className="text-yellow-400 text-xs">{rightLabel}</span>
-        )}
+        {rightLabel && <span className="text-yellow-400 text-xs">{rightLabel}</span>}
       </div>
       <input
         type={type}

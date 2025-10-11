@@ -79,6 +79,68 @@ export default function Home() {
         Derulează pentru mai multe ↓
       </motion.div>
 
+      {/* ====== SECTIUNEA ARTIȘTI LIVE ====== */}
+      <section className="relative z-10 mt-32 w-full py-20 px-6 bg-black/60 border-t border-yellow-500/20 backdrop-blur-md">
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-4xl md:text-5xl font-playfair text-yellow-400 mb-6 text-center"
+        >
+          Muzică Live · Energie Autentică
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="text-gray-300 max-w-3xl mx-auto text-center text-lg leading-relaxed mb-12"
+        >
+          🎻 Alături de{" "}
+          <span className="text-yellow-400 font-semibold">Taraful Mușatinii</span>,
+          ritmuri tradiționale și moderne se unesc într-un spectacol vibrant.
+          Invitată specială:{" "}
+          <span className="text-yellow-400 font-semibold">Emilia Ghinescu</span> — vocea eleganței românești.
+        </motion.p>
+
+        <div className="flex flex-col md:flex-row justify-center items-center gap-10 max-w-5xl mx-auto">
+          {/* Taraful Mușatinii */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="bg-white/10 backdrop-blur-md border border-yellow-500/20 rounded-2xl p-6 shadow-[0_0_25px_rgba(255,215,0,0.2)] max-w-xs"
+          >
+            <img
+              src="/taraf-musatinii.jpg"
+              alt="Taraful Mușatinii"
+              className="rounded-xl mb-4 w-full h-56 object-cover shadow-lg"
+            />
+            <h3 className="text-xl font-semibold text-yellow-400 mb-1">
+              Taraful Mușatinii
+            </h3>
+            <p className="text-gray-400 text-sm">Tradiție · Energie · Suflet</p>
+          </motion.div>
+
+          {/* Emilia Ghinescu */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="bg-white/10 backdrop-blur-md border border-yellow-500/20 rounded-2xl p-6 shadow-[0_0_25px_rgba(255,215,0,0.2)] max-w-xs"
+          >
+            <img
+              src="/emilia-ghinescu.jpg"
+              alt="Emilia Ghinescu"
+              className="rounded-xl mb-4 w-full h-56 object-cover shadow-lg"
+            />
+            <h3 className="text-xl font-semibold text-yellow-400 mb-1">
+              Emilia Ghinescu
+            </h3>
+            <p className="text-gray-400 text-sm">Invitat Special · Voce de Aur</p>
+          </motion.div>
+        </div>
+
+        {/* Divider luminos */}
+        <div className="w-32 h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent opacity-70 mx-auto mt-16"></div>
+      </section>
+
       {/* ====== SECTIUNEA DESPRE EVENIMENT ====== */}
       <section className="relative z-10 bg-black/60 border-t border-yellow-500/20 mt-32 w-full py-20 px-6 backdrop-blur-md">
         <motion.h2
@@ -96,7 +158,8 @@ export default function Home() {
           transition={{ delay: 0.3 }}
           className="text-gray-300 max-w-3xl mx-auto text-center leading-relaxed mb-12"
         >
-          La trecerea dintre ani, <span className="text-yellow-400 font-semibold">Grădina Ascunsă</span>
+          La trecerea dintre ani,{" "}
+          <span className="text-yellow-400 font-semibold">Grădina Ascunsă</span>{" "}
           se transformă într-un tărâm magic al eleganței și rafinamentului.
           Atmosfera boemă, muzica live și gastronomia de excepție creează
           cadrul perfect pentru a primi noul an sub cerul înstelat. ✨
