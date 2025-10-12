@@ -63,10 +63,10 @@ export default function ContactPage() {
             <h2 className="text-xl text-gold mb-2 font-playfair">📩 Email</h2>
             <p className="text-gray-300">
               <a
-                href="mailto:rezervari@gradinaascunsa.ro"
+                href="mailto:contact@gradinaascunsa.ro"
                 className="hover:text-yellow-400 transition"
               >
-                rezervari@gradinaascunsa.ro
+                contact@gradinaascunsa.ro
               </a>
             </p>
           </div>

@@ -50,6 +50,7 @@ export default function Meniu() {
         "Ceai: Lămâie · Fructe · Negru · Verde",
         "Espresso",
       ],
+      isBautura: true,
     },
     {
       title: "🍸 Băuturi Alcoolice",
@@ -60,6 +61,7 @@ export default function Meniu() {
         "Cremă de Whisky · Aperol · Campari",
         "Gin Wembley · Martini Alb · Martini Roșu",
       ],
+      isBautura: true,
     },
     {
       title: "🍷 Vinuri & Șampanie",
@@ -69,6 +71,7 @@ export default function Meniu() {
         "Rose Sec – Aerosoli Fetească Neagră & Pinot Noir 0.75L",
         "Șampanie premium pentru miezul nopții",
       ],
+      isBautura: true,
     },
     {
       title: "🍹 Cocktailuri Alcoolice",
@@ -80,6 +83,7 @@ export default function Meniu() {
         "Mojito – Rom, zahăr brun, apă minerală, mentă, lime",
         "Pina Colada – Rom, suc de ananas, cremă de nucă de cocos",
       ],
+      isBautura: true,
     },
     {
       title: "🍹 Cocktailuri Non-Alcoolice",
@@ -91,6 +95,7 @@ export default function Meniu() {
         "Green Apple – suc de mere verzi, lime, sirop Blue Curacao",
         "Hugo Less – sirop de soc, sirop lime, Sprite",
       ],
+      isBautura: true,
     },
   ];
 
@@ -122,8 +127,8 @@ export default function Meniu() {
           className="text-center text-gray-400 max-w-2xl mx-auto mb-16 leading-relaxed"
         >
           Răsfață-ți simțurile într-o seară magică la{" "}
-          <span className="text-yellow-400 font-semibold">Grădina Ascunsă</span>,
-          unde gastronomia fină se îmbină cu eleganța și bucuria sărbătorii.
+          <span className="text-yellow-400 font-semibold">Grădina Ascunsă</span>, unde
+          gastronomia fină se îmbină cu eleganța și bucuria sărbătorii.
         </motion.p>
 
         {/* Secțiuni meniu */}
@@ -155,6 +160,21 @@ export default function Meniu() {
                   </li>
                 ))}
               </ul>
+
+              {/* 🟡 Etichetă “Conform meniului” doar pentru secțiunile de băuturi */}
+              {section.isBautura && (
+                <div className="mt-6 text-center">
+                  <div className="w-24 h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-3 opacity-90 animate-pulse" />
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    transition={{ duration: 1 }}
+                    className="text-yellow-300 font-semibold italic text-sm tracking-wide drop-shadow-[0_0_6px_rgba(255,215,0,0.8)] animate-pulse"
+                  >
+                    ✨ Conform meniului ✨
+                  </motion.p>
+                </div>
+              )}
             </motion.div>
           ))}
         </div>
