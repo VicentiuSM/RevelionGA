@@ -77,8 +77,8 @@ export default function Home() {
         transition={{ delay: 0.8, duration: 1 }}
         className="text-gray-300 max-w-2xl mx-auto mt-8 leading-relaxed z-10"
       >
-        Eveniment exclusiv de Revelion · Muzică live · Fine dining · Artificii
-        spectaculoase <br /> Locurile sunt limitate.
+        Eveniment exclusiv de Revelion · Muzică live · Fine dining · Artificii spectaculoase <br />
+        Locurile sunt limitate.
       </motion.p>
 
       {/* Butoane CTA */}
@@ -186,13 +186,15 @@ export default function Home() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 max-w-5xl mx-auto"
         >
           {[
             { icon: "🎶", text: "Muzică Live & DJ Set" },
             { icon: "🍾", text: "Open Bar Premium" },
             { icon: "🍽", text: "Meniu Gourmet" },
             { icon: "🎇", text: "Artificii la miezul nopții" },
+            { icon: "📸", text: "Cabină Foto" },
+            { icon: "🎭", text: "Animatori pentru Copii" },
           ].map((item, i) => (
             <motion.div
               key={i}

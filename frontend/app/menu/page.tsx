@@ -41,35 +41,62 @@ export default function Meniu() {
       ],
     },
     {
-      title: "🥤 Băuturi Nealcoolice",
+      title: "🥤 Soft Drinks",
+      desc: "Răcoritoare fine pentru un echilibru perfect între gust și prospețime.",
       items: [
-        "Apă plată și minerală",
-        "Sucuri naturale (portocale, mere, piersici)",
-        "Coca-Cola, Fanta, Sprite",
+        "Apă plată și minerală Nazzuro",
+        "Pepsi Cola · Mirinda · 7Up",
+        "Suc Natural Tymbark de Piersici",
+        "Ceai: Lămâie · Fructe · Negru · Verde",
+        "Espresso",
       ],
     },
     {
-      title: "🍸 Long Drinks & Cocktails",
+      title: "🍸 Băuturi Alcoolice",
+      desc: "Selecție premium de băuturi spirtoase pentru o seară de neuitat.",
       items: [
-        "Cuba Libre · Vodka Tonic · Aperol Spritz",
-        "Whiskey Cola · Gin Tonic · Hugo",
-        "Campari Orange · Mojito Classic",
+        "Whisky Johnnie Walker Red Label · Jack Daniel’s",
+        "Vodka Absolut · Vodka Finlandia",
+        "Cremă de Whisky · Aperol · Campari",
+        "Gin Wembley · Martini Alb · Martini Roșu",
       ],
     },
     {
       title: "🍷 Vinuri & Șampanie",
+      desc: "Arome elegante, alese cu grijă pentru a completa perfect preparatele serii.",
       items: [
-        "Vin alb sec – Sauvignon Blanc",
-        "Vin roșu demisec – Merlot",
-        "Vin rosé – Pinot Noir",
-        "Șampanie brut premium pentru miezul nopții",
+        "Alb Sec – Aerosoli Fetească Regală 0.75L",
+        "Rose Sec – Aerosoli Fetească Neagră & Pinot Noir 0.75L",
+        "Șampanie premium pentru miezul nopții",
+      ],
+    },
+    {
+      title: "🍹 Cocktailuri Alcoolice",
+      desc: "Mixuri clasice reinterpretate pentru rafinamentul serii.",
+      items: [
+        "Aperol Spritz – Aperol, Prosecco, apă minerală",
+        "Hugo – Prosecco, apă minerală, sirop de soc, fresh lime, mentă",
+        "Campari Orange – Campari, suc de portocale, gheață",
+        "Mojito – Rom, zahăr brun, apă minerală, mentă, lime",
+        "Pina Colada – Rom, suc de ananas, cremă de nucă de cocos",
+      ],
+    },
+    {
+      title: "🍹 Cocktailuri Non-Alcoolice",
+      desc: "Răsfăț pentru toți oaspeții – colorate, parfumate și fresh.",
+      items: [
+        "Melon Ball – lichior de pepene galben, suc de portocale",
+        "Wild Strawberries – suc de portocale, suc de piersică, grenadine",
+        "Summer Kiss – suc de portocale, apă tonică, grenadine",
+        "Green Apple – suc de mere verzi, lime, sirop Blue Curacao",
+        "Hugo Less – sirop de soc, sirop lime, Sprite",
       ],
     },
   ];
 
   return (
     <main className="relative min-h-screen bg-black text-white overflow-hidden">
-      {/* Fundal cu gradient & lumini aurii */}
+      {/* Fundal elegant cu efect luminos */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,#1a1a1a,black)] z-0" />
       <div className="absolute inset-0 overflow-hidden opacity-15">
         <video autoPlay muted loop playsInline className="w-full h-full object-cover">
@@ -99,7 +126,7 @@ export default function Meniu() {
           unde gastronomia fină se îmbină cu eleganța și bucuria sărbătorii.
         </motion.p>
 
-        {/* Meniul propriu-zis */}
+        {/* Secțiuni meniu */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {sections.map((section, i) => (
             <motion.div
@@ -132,7 +159,7 @@ export default function Meniu() {
           ))}
         </div>
 
-        {/* Separator + note finale */}
+        {/* Divider final + note */}
         <div className="w-32 h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent opacity-70 mx-auto mt-16"></div>
 
         <motion.div
@@ -142,7 +169,7 @@ export default function Meniu() {
           className="text-center mt-10 text-gray-400 text-sm leading-relaxed"
         >
           *Meniul include toate băuturile menționate. <br />
-          *Serviciul de ospătari, decorul festiv și focul de artificii sunt incluse în preț. <br />
+          *Serviciul de ospătari, decorul festiv și focul de artificii sunt incluse în preț.
         </motion.div>
       </div>
     </main>

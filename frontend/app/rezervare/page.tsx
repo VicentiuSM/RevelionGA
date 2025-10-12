@@ -7,15 +7,16 @@ export default function Rezervare() {
   const [prenume, setPrenume] = useState("");
   const [email, setEmail] = useState("");
   const [telefon, setTelefon] = useState("");
-  const [adulti, setAdulti] = useState(1);
-  const [copii, setCopii] = useState(0);
+  const [adulti, setAdulti] = useState<string>(""); // 🟡 acum e string, nu number
+  const [copii, setCopii] = useState<string>("0");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 
   const pretAdult = 550;
   const pretCopil = 300;
-  const total = adulti * pretAdult + copii * pretCopil;
+  const total =
+    (parseInt(adulti) || 0) * pretAdult + (parseInt(copii) || 0) * pretCopil;
 
   // ✅ Validare formular
   const validateForm = () => {
@@ -26,14 +27,15 @@ export default function Rezervare() {
       newErrors.email = "Email invalid";
     if (!telefon.match(/^0[0-9]{9}$/))
       newErrors.telefon = "Număr invalid (ex: 07xxxxxxxx)";
-    if (adulti < 1) newErrors.adulti = "Minim un adult";
-    if (copii < 0) newErrors.copii = "Număr invalid";
+    if (!adulti || parseInt(adulti) < 1)
+      newErrors.adulti = "Introdu cel puțin un adult";
+    if (parseInt(copii) < 0) newErrors.copii = "Număr invalid";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  // 🚀 Trimite rezervarea către /api/rezervari (proxy spre Google Script)
+  // 🚀 Trimite rezervarea
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -48,20 +50,15 @@ export default function Rezervare() {
           prenume,
           email,
           telefon,
-          adulti,
-          copii,
+          adulti: parseInt(adulti),
+          copii: parseInt(copii),
           total,
         }),
       });
 
       const data = await response.json();
-      console.log("📩 Răspuns API:", data);
-
-      if (data.ok) {
-        setSent(true);
-      } else {
-        alert("Eroare la trimiterea rezervării. Încearcă din nou.");
-      }
+      if (data.ok) setSent(true);
+      else alert("Eroare la trimiterea rezervării. Încearcă din nou.");
     } catch (err) {
       console.error("❌ Eroare:", err);
       alert("Eroare la conectare. Verifică conexiunea sau încearcă din nou.");
@@ -84,8 +81,8 @@ export default function Rezervare() {
             Rezervarea a fost trimisă 🎉
           </h1>
           <p className="text-gray-300 leading-relaxed">
-            Îți mulțumim, <span className="text-gold">{prenume}</span>!
-            <br /> Echipa{" "}
+            Îți mulțumim, <span className="text-gold">{prenume}</span>! <br />
+            Echipa{" "}
             <span className="text-gold font-semibold">Grădina Ascunsă</span> te
             va contacta telefonic pentru confirmare.
           </p>
@@ -122,9 +119,9 @@ export default function Rezervare() {
           <FormInput
             label="Număr de adulți"
             type="number"
-            min={1}
-            value={adulti.toString()}
-            onChange={(v) => setAdulti(parseInt(v) || 1)}
+            min={0}
+            value={adulti}
+            onChange={setAdulti}
             error={errors.adulti}
             rightLabel="550 lei/persoană"
           />
@@ -133,8 +130,8 @@ export default function Rezervare() {
             label="Număr de copii (≤14 ani)"
             type="number"
             min={0}
-            value={copii.toString()}
-            onChange={(v) => setCopii(parseInt(v) || 0)}
+            value={copii}
+            onChange={setCopii}
             error={errors.copii}
             rightLabel="300 lei/copil"
           />
