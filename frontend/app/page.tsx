@@ -88,17 +88,18 @@ export default function Home() {
         transition={{ delay: 1.4 }}
         className="flex flex-wrap justify-center gap-6 mt-10 z-10"
       >
-        <Link
-          href="/rezervare"
-          className="bg-yellow-400 hover:bg-yellow-300 text-black px-8 py-3 rounded-full font-semibold shadow-lg transition transform hover:scale-105"
-        >
-          Rezervă Masa
-        </Link>
+        {/* 🔁 Inversate: meniul e primul, rezervarea al doilea */}
         <Link
           href="/menu"
-          className="border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black px-8 py-3 rounded-full font-semibold transition transform hover:scale-105"
+          className="bg-yellow-400 hover:bg-yellow-300 text-black px-8 py-3 rounded-full font-semibold shadow-lg transition transform hover:scale-105"
         >
           Vezi Meniul
+        </Link>
+        <Link
+          href="/rezervare"
+          className="border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black px-8 py-3 rounded-full font-semibold transition transform hover:scale-105"
+        >
+          Rezervă Masa
         </Link>
       </motion.div>
 
@@ -141,7 +142,7 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1 }}
-            src="/reclama.jpeg" // 🟡 afișul tău
+            src="/reclama.jpeg"
             alt="Revelion 2026 - Grădina Ascunsă"
             className="rounded-2xl shadow-[0_0_40px_rgba(255,215,0,0.3)] w-full max-w-3xl"
           />

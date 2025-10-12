@@ -7,7 +7,7 @@ export default function Rezervare() {
   const [prenume, setPrenume] = useState("");
   const [email, setEmail] = useState("");
   const [telefon, setTelefon] = useState("");
-  const [adulti, setAdulti] = useState<string>(""); // 🟡 acum e string, nu number
+  const [adulti, setAdulti] = useState<string>("");
   const [copii, setCopii] = useState<string>("0");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [loading, setLoading] = useState(false);
@@ -18,7 +18,6 @@ export default function Rezervare() {
   const total =
     (parseInt(adulti) || 0) * pretAdult + (parseInt(copii) || 0) * pretCopil;
 
-  // ✅ Validare formular
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
     if (!nume.trim()) newErrors.nume = "Introdu numele";
@@ -35,7 +34,6 @@ export default function Rezervare() {
     return Object.keys(newErrors).length === 0;
   };
 
-  // 🚀 Trimite rezervarea
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -67,7 +65,6 @@ export default function Rezervare() {
     }
   };
 
-  // ✅ Pagina de confirmare
   if (sent) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white text-center px-6">
@@ -97,7 +94,6 @@ export default function Rezervare() {
     );
   }
 
-  // ✅ Formular principal
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white px-6 py-16">
       <motion.div
@@ -147,6 +143,21 @@ export default function Rezervare() {
               Total estimat: {total.toLocaleString("ro-RO")} lei
             </motion.p>
           </div>
+
+          {/* 🟡 Nota despre avans */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 1 }}
+            className="text-center mt-6 bg-white/5 border border-yellow-500/20 rounded-xl py-4 px-6 text-sm text-yellow-300 italic backdrop-blur-md shadow-[0_0_15px_rgba(255,215,0,0.1)]"
+          >
+            <p className="leading-relaxed">
+              ✨ <span className="font-semibold text-yellow-400">Rezervarea devine valabilă</span> doar după achitarea unui{" "}
+              <span className="font-semibold">avans de 50%</span>. <br />
+              Diferența se poate achita până la{" "}
+              <span className="font-semibold text-yellow-400">15 decembrie 2025 inclusiv</span>.
+            </p>
+          </motion.div>
 
           <div className="pt-8 text-center">
             <button

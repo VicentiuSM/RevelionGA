@@ -15,7 +15,7 @@ export default function Meniu() {
         "Frigăruie cherry cu mozzarella și pudră de migdale",
         "Emmentaler cu struguri",
         "Gyoza de porc cu susan",
-        "Măsline verzi",
+        "Măsline verzi marinate cu fenicul și rodie",
         "Choux cu cremă de păstrăv afumat și coacăze roșii",
         "Struguri înveliți în gorgonzola și crustă de cocos",
       ],
@@ -45,7 +45,7 @@ export default function Meniu() {
       desc: "Răcoritoare fine pentru un echilibru perfect între gust și prospețime.",
       items: [
         "Apă plată și minerală Nazzuro",
-        "Pepsi Cola · Mirinda · 7Up",
+        "Pepsi Cola 0.33l (doză) · Mirinda 0.33l (doză) · 7Up 0.33l (doză)",
         "Suc Natural Tymbark de Piersici",
         "Ceai: Lămâie · Fructe · Negru · Verde",
         "Espresso",

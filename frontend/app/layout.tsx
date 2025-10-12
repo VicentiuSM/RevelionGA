@@ -29,12 +29,41 @@ const inter = Inter({
 });
 
 /* ===========================
-   2. METADATA
+   2. METADATA (favicon + OG)
    =========================== */
 export const metadata: Metadata = {
   title: "Revelion 2026 – Grădina Ascunsă",
   description:
-    "Un eveniment exclusiv de Revelion 2026 la Grădina Ascunsă: meniu gourmet, muzică live și artificii spectaculoase.",
+    "Eveniment exclusiv de Revelion 2026 la Grădina Ascunsă: meniu gourmet, muzică live, fine dining și artificii spectaculoase.",
+  icons: {
+    icon: "/logo.ico", // 🟡 favicon-ul tău din /public/
+    shortcut: "/logo.ico",
+    apple: "/logo.ico",
+  },
+  openGraph: {
+    title: "Revelion 2026 – Grădina Ascunsă",
+    description:
+      "Petrece noaptea de Revelion într-o atmosferă rafinată cu muzică live, gastronomie de top și artificii sub cerul înstelat.",
+    url: "https://gradinaascunsa-revelion2026.vercel.app/",
+    siteName: "Grădina Ascunsă",
+    images: [
+      {
+        url: "/gradinaascunsa.png", // 🟡 imagine pentru preview (din /public/)
+        width: 1200,
+        height: 630,
+        alt: "Revelion 2026 – Grădina Ascunsă",
+      },
+    ],
+    locale: "ro_RO",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Revelion 2026 – Grădina Ascunsă",
+    description:
+      "O noapte de neuitat cu muzică live, fine dining și eleganță autentică.",
+    images: ["/gradinaascunsa.png"],
+  },
 };
 
 /* ===========================
